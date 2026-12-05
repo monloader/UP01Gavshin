@@ -1,0 +1,61 @@
+﻿<Window x:Class="ShoeStore.CatalogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Icon="/Images/logo.ico"
+        Title="Каталог обуви" Height="800" Width="1120"
+        Loaded="Window_Loaded">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBrush}" Height="70">
+            <Grid Margin="10,0">
+                <StackPanel HorizontalAlignment="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Image Source="/Images/logo.png" Height="40" Margin="0,0,12,0"/>
+                    <TextBlock x:Name="PageTitle" Text="Каталог обуви" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock x:Name="FioText" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <Button x:Name="CartBtn" Content="Корзина" Height="30" Margin="0,0,6,0" Click="CartBtn_Click" Visibility="Collapsed"/>
+                    <Button x:Name="OrdersBtn" Content="Заказы" Height="30" Margin="0,0,6,0" Click="OrdersBtn_Click" Visibility="Collapsed"/>
+                    <Button x:Name="BackBtn" Content="Назад" Height="30" Margin="0,0,6,0" Click="BackBtn_Click" Visibility="Collapsed"/>
+                    <Button x:Name="LogoutBtn" Content="Выйти" Height="30" Click="LogoutBtn_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <StackPanel x:Name="FilterPanel" Grid.Row="1" Orientation="Horizontal" Margin="10">
+            <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox x:Name="SearchBox" Width="250" Height="28" TextChanged="SearchBox_TextChanged" ToolTip="Поиск по наименованию и описанию товара"/>
+
+            <TextBlock Text="Категория:" VerticalAlignment="Center" Margin="20,0,6,0"/>
+            <ComboBox x:Name="CategoryBox" Width="190" Height="28" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="CategoryBox_SelectionChanged"/>
+
+            <TextBlock Text="Сортировка:" VerticalAlignment="Center" Margin="20,0,6,0"/>
+            <ComboBox x:Name="SortBox" Width="210" Height="28" SelectionChanged="SortBox_SelectionChanged">
+                <ComboBoxItem Content="Без сортировки" IsSelected="True"/>
+                <ComboBoxItem Content="Цена (по возрастанию)"/>
+                <ComboBoxItem Content="Цена (по убыванию)"/>
+            </ComboBox>
+        </StackPanel>
+
+        <Grid Grid.Row="2">
+            <ListView x:Name="ProductsList" Margin="5" BorderThickness="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="1"/>
+                    </ItemsPanelTemplate>
+                </ListView.ItemsPanel>
+            </ListView>
+
+            <TextBlock x:Name="EmptyText" Text="Товары не найдены" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+        </Grid>
+    </Grid>
+</Window>
